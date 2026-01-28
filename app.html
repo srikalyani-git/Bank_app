@@ -26,12 +26,27 @@
         <br>
         <br>
         <br>
-        <button>Credit</button> <button>Debit</button>
+        <button onclick="credit()">Credit</button> <button onclick="debit()">Debit</button>
 
         <p id="message">Your Account Balance:
         <p id="balance"></p>
         </p>
     </div>
 </body>
+<script>
+    var account_balance = 0;
+    function credit(){
+        var account_balance = 
+        parseInt(document.getElementById("balance").innerText) + parseInt(document.getElementById("amount").value);
 
+        document.getElementById("balance").innerHTML = parseInt(account_balance);
+    }
+    function debit(){
+        var account_balance = 
+        parseInt(document.getElementById("balance").innerText) - parseInt(document.getElementById("amount").value);
+
+        document.getElementById("balance").innerHTML = parseInt(account_balance);
+    }
+    document.getElementById("balance").innerHTML = account_balance;
+</script>
 </html>
