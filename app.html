@@ -28,25 +28,45 @@
         <br>
         <button onclick="credit()">Credit</button> <button onclick="debit()">Debit</button>
 
-        <p id="message">Your Account Balance:
-        <p id="balance"></p>
+        <p id="message">Your Account Balance: Rs.
+        <span id="balance"></span>
         </p>
+
+        <p id="error"></p>
     </div>
 </body>
 <script>
     var account_balance = 0;
     function credit(){
-        var account_balance = 
-        parseInt(document.getElementById("balance").innerText) + parseInt(document.getElementById("amount").value);
+        validate();
+        account_balance = 
+        parseInt(account_balance) + parseInt(document.getElementById("amount").value);
 
         document.getElementById("balance").innerHTML = parseInt(account_balance);
     }
     function debit(){
-        var account_balance = 
-        parseInt(document.getElementById("balance").innerText) - parseInt(document.getElementById("amount").value);
+        validate();
+        account_balance = 
+        parseInt(account_balance) - parseInt(document.getElementById("amount").value);
 
         document.getElementById("balance").innerHTML = parseInt(account_balance);
     }
     document.getElementById("balance").innerHTML = account_balance;
+
+    function validate(){
+    if (!Number.isInteger(parseInt(document.getElementById("amount").value))) {
+            document.getElementById("error").innerHTML = "Please enter an amount in numbers only";
+    } else {
+            document.getElementById("error").innerHTML = "";
+        }
+
+    if (parseInt(document.getElementById("amount").value) <= 0) {
+            document.getElementById("error").innerHTML = "Please enter an amount greater than zero";
+    }
+
+    if (parseInt(document.getElementById("amount").value) > account_balance){
+        document.getElementById("error").innerHTML = "Insufficient Balance";
+    }
+    }
 </script>
 </html>
